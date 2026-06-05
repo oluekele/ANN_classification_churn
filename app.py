@@ -47,12 +47,9 @@ input_data = pd.DataFrame({
   'EstimatedSalary': [estimated_salary]
 })
 
-# One-hot encode 'Geography'
-geo_input = pd.DataFrame({'Geography': [geography]})
-geo_encoded = onehot_encoder_geo.transform(geo_input)
-if hasattr(geo_encoded, 'toarray'):
-  geo_encoded = geo_encoded.toarray()
-geo_encoded_df = pd.DataFrame(geo_encoded, columns=onehot_encoder_geo.get_feature_names_out(['Geography']))
+#On hot encode 'Geography'
+geo_encoded = onehot_encoder_geo.transform([[geography]])
+geo_encoded_df = pd.DataFrame(geo_encoded, columns=onehot_encoder_geo.get_feature_name_out(['Geography']))
 
 # Combine one-hot encoded columns with input data
 input_data = pd.concat([input_data.reset_index(drop=True), geo_encoded_df], axis=1)
